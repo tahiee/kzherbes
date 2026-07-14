@@ -20,7 +20,7 @@ const HeaderTop = () => {
         <ul className="flex items-center gap-x-5 max-[420px]:gap-x-3">
           <li className="flex items-center gap-x-2 font-semibold">
             <FaHeadphones className="text-white" />
-            <span>+92 300 1234567</span>
+            <a href="tel:+923082716679">+92 308 2716679</a>
           </li>
           <li className="flex items-center gap-x-2 font-semibold">
             <FaRegEnvelope className="text-white text-xl" />

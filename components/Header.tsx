@@ -10,7 +10,7 @@
 
 "use client";
 import { usePathname } from "next/navigation";
-import React, { useEffect } from "react";
+import React, { useEffect, useState } from "react";
 import HeaderTop from "./HeaderTop";
 import Image from "next/image";
 import SearchInput from "./SearchInput";
@@ -23,16 +23,23 @@ import { signOut, useSession } from "next-auth/react";
 import toast from "react-hot-toast";
 import { useWishlistStore } from "@/app/_zustand/wishlistStore";
 import apiClient from "@/lib/api";
+import { categoryMenuList } from "@/lib/utils";
+import { FaBars, FaXmark, FaUser } from "react-icons/fa6";
 
 const Header = () => {
   const { data: session } = useSession();
   const pathname = usePathname();
   const { wishlist, setWishlist, wishQuantity } = useWishlistStore();
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
   const handleLogout = () => {
     setTimeout(() => signOut(), 1000);
     toast.success("Logout successful!");
   };
+
+  useEffect(() => {
+    setMobileMenuOpen(false);
+  }, [pathname]);
 
   // getting all wishlist items by user id
   const getWishlistByUserId = async (id: string) => {
@@ -87,29 +94,145 @@ const Header = () => {
     <header className="sticky top-0 z-40 border-b border-herb-100 bg-white/95 shadow-sm backdrop-blur">
       <HeaderTop />
       {pathname.startsWith("/admin") === false && (
-        <div className="mx-auto flex h-24 max-w-screen-2xl items-center justify-between gap-6 px-16 max-[1320px]:px-12 max-lg:h-auto max-lg:flex-col max-lg:gap-y-4 max-lg:px-6 max-lg:py-4 max-sm:gap-y-3 max-sm:px-4">
-          <Link
-            href="/"
-            className="group relative right-5 block max-[1023px]:right-0"
-          >
-            <Image
-              src="/knerbs-logo.png"
-              width={260}
-              height={120}
-              alt="KZ Herbs & Pansar Store logo"
-              priority
-              className="h-20 w-52 rounded-2xl object-contain transition duration-300 group-hover:scale-105 max-lg:h-16 max-lg:w-44 max-sm:h-14 max-sm:w-36"
-            />
-          </Link>
-          <div className="flex flex-1 justify-center max-lg:w-full">
+        <>
+          <div className="mx-auto flex h-24 max-w-screen-2xl items-center justify-between gap-6 px-16 max-[1320px]:px-12 max-lg:h-auto max-lg:px-6 max-lg:py-3 max-sm:px-4">
+            <Link
+              href="/"
+              className="group relative right-5 block max-[1023px]:right-0"
+            >
+              <Image
+                src="/knerbs-logo.png"
+                width={260}
+                height={120}
+                alt="KZ Herbs & Pansar Store logo"
+                priority
+                className="h-20 w-52 rounded-2xl object-contain transition duration-300 group-hover:scale-105 max-lg:h-14 max-lg:w-36 max-sm:h-12 max-sm:w-32"
+              />
+            </Link>
+            <div className="hidden flex-1 justify-center lg:flex">
+              <SearchInput />
+            </div>
+            <div className="flex items-center gap-x-8 max-lg:gap-x-4 max-sm:gap-x-3">
+              {session ? (
+                <div className="dropdown dropdown-end hidden lg:block">
+                  <div
+                    tabIndex={0}
+                    role="button"
+                    className="flex items-center gap-x-2 rounded-full border border-herb-100 px-4 py-2 text-sm font-semibold text-herb-900 transition hover:border-herb-700 hover:text-herb-700"
+                  >
+                    <FaUser />
+                    Account
+                  </div>
+                  <ul
+                    tabIndex={0}
+                    className="dropdown-content menu z-50 mt-3 w-52 rounded-2xl border border-herb-100 bg-white p-2 shadow-xl"
+                  >
+                    {session.user?.role === "admin" && (
+                      <li>
+                        <Link href="/admin">Dashboard</Link>
+                      </li>
+                    )}
+                    <li>
+                      <Link href="/notifications">Notifications</Link>
+                    </li>
+                    <li onClick={handleLogout}>
+                      <a>Logout</a>
+                    </li>
+                  </ul>
+                </div>
+              ) : (
+                <Link
+                  href="/login"
+                  className="hidden items-center rounded-full bg-herb-700 px-6 py-2.5 text-sm font-bold uppercase tracking-wide text-white shadow-sm transition hover:bg-brass hover:text-herb-900 lg:flex"
+                >
+                  Login
+                </Link>
+              )}
+              <NotificationBell />
+              <HeartElement wishQuantity={wishQuantity} />
+              <CartElement />
+              <button
+                type="button"
+                onClick={() => setMobileMenuOpen((open) => !open)}
+                className="text-2xl text-herb-900 lg:hidden"
+                aria-label="Toggle menu"
+                aria-expanded={mobileMenuOpen}
+              >
+                {mobileMenuOpen ? <FaXmark /> : <FaBars />}
+              </button>
+            </div>
+          </div>
+
+          <div className="px-4 pb-3 lg:hidden">
             <SearchInput />
           </div>
-          <div className="flex items-center gap-x-8 max-sm:gap-x-6">
-            <NotificationBell />
-            <HeartElement wishQuantity={wishQuantity} />
-            <CartElement />
+
+          <div
+            className={`overflow-hidden border-herb-100 transition-[max-height] duration-300 ease-in-out lg:hidden ${
+              mobileMenuOpen ? "max-h-[36rem] border-t" : "max-h-0"
+            }`}
+          >
+            <nav className="flex flex-col gap-y-1 bg-herb-50 px-6 py-4">
+              <Link
+                href="/"
+                className="rounded-lg px-3 py-2.5 font-semibold text-herb-900 hover:bg-white"
+              >
+                Home
+              </Link>
+              <Link
+                href="/shop"
+                className="rounded-lg px-3 py-2.5 font-semibold text-herb-900 hover:bg-white"
+              >
+                Shop All
+              </Link>
+              <div className="mt-1 grid grid-cols-2 gap-1">
+                {categoryMenuList.slice(0, 6).map((category) => (
+                  <Link
+                    key={category.id}
+                    href={category.href}
+                    className="rounded-lg px-3 py-2 text-sm text-herb-900/80 hover:bg-white"
+                  >
+                    {category.title}
+                  </Link>
+                ))}
+              </div>
+              <div className="mt-3 border-t border-herb-100 pt-3">
+                {session ? (
+                  <>
+                    {session.user?.role === "admin" && (
+                      <Link
+                        href="/admin"
+                        className="block rounded-lg px-3 py-2.5 font-semibold text-herb-900 hover:bg-white"
+                      >
+                        Dashboard
+                      </Link>
+                    )}
+                    <Link
+                      href="/notifications"
+                      className="block rounded-lg px-3 py-2.5 font-semibold text-herb-900 hover:bg-white"
+                    >
+                      Notifications
+                    </Link>
+                    <button
+                      type="button"
+                      onClick={handleLogout}
+                      className="block w-full rounded-lg px-3 py-2.5 text-left font-semibold text-error hover:bg-white"
+                    >
+                      Logout
+                    </button>
+                  </>
+                ) : (
+                  <Link
+                    href="/login"
+                    className="block rounded-full bg-herb-700 px-6 py-3 text-center text-sm font-bold uppercase tracking-wide text-white shadow-sm hover:bg-brass hover:text-herb-900"
+                  >
+                    Login
+                  </Link>
+                )}
+              </div>
+            </nav>
           </div>
-        </div>
+        </>
       )}
       {pathname.startsWith("/admin") === true && (
         <div className="flex justify-between h-32 bg-white items-center px-16 max-[1320px]:px-10  max-w-screen-2xl mx-auto max-[400px]:px-5">

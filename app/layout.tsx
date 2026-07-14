@@ -12,9 +12,28 @@ import SessionTimeoutWrapper from "@/components/SessionTimeoutWrapper";
 
 const outfit = Outfit({ subsets: ["latin"], variable: "--font-outfit" });
 
+const siteUrl = "https://kzherbes.vercel.app";
+const siteTitle = "KZ Herbs & Pansar Store";
+const siteDescription =
+  "Natural herbs, spices, oils, and traditional pansar essentials.";
+
 export const metadata: Metadata = {
-  title: "KZ Herbs & Pansar Store",
-  description: "Natural herbs, spices, oils, and traditional pansar essentials.",
+  metadataBase: new URL(siteUrl),
+  title: siteTitle,
+  description: siteDescription,
+  openGraph: {
+    title: siteTitle,
+    description: siteDescription,
+    url: siteUrl,
+    siteName: siteTitle,
+    locale: "en_US",
+    type: "website",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: siteTitle,
+    description: siteDescription,
+  },
 };
 
 export default async function RootLayout({
