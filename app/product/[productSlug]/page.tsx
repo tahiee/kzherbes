@@ -7,6 +7,7 @@ import {
   
 } from "@/components";
 import apiClient from "@/lib/api";
+import { getMockProductBySlug } from "@/lib/mockProducts";
 import Image from "next/image";
 import { notFound } from "next/navigation";
 import React from "react";
@@ -27,19 +28,35 @@ interface SingleProductPageProps {
 
 const SingleProductPage = async ({ params }: SingleProductPageProps) => {
   const paramsAwaited = await params;
-  // sending API request for a single product with a given product slug
-  const data = await apiClient.get(
-    `/api/slugs/${paramsAwaited?.productSlug}`
-  );
-  const product = await data.json();
 
-  // sending API request for more than 1 product image if it exists
-  const imagesData = await apiClient.get(
-    `/api/images/${paramsAwaited?.id}`
-  );
-  const images = await imagesData.json();
+  let product: Product | null = null;
+  let images: ImageItem[] = [];
 
-  if (!product || product.error) {
+  try {
+    // sending API request for a single product with a given product slug
+    const data = await apiClient.get(
+      `/api/slugs/${paramsAwaited?.productSlug}`
+    );
+    const result = data.ok ? await data.json() : null;
+    product = result && !result.error ? result : null;
+
+    // sending API request for more than 1 product image if it exists
+    const imagesData = await apiClient.get(
+      `/api/images/${paramsAwaited?.id}`
+    );
+    const imagesResult = imagesData.ok ? await imagesData.json() : [];
+    images = Array.isArray(imagesResult) ? imagesResult : [];
+  } catch (error) {
+    console.error("Error fetching product:", error);
+    product = null;
+  }
+
+  // Fall back to the local mock catalogue while the real product API isn't reachable
+  if (!product) {
+    product = getMockProductBySlug(paramsAwaited?.productSlug) ?? null;
+  }
+
+  if (!product) {
     notFound();
   }
 

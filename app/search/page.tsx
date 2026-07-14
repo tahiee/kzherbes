@@ -1,5 +1,6 @@
 import { ProductItem, SectionTitle } from "@/components";
 import apiClient from "@/lib/api";
+import { getMockProducts } from "@/lib/mockProducts";
 import React from "react";
 import { sanitize } from "@/lib/sanitize";
 
@@ -27,6 +28,11 @@ const SearchPage = async ({ searchParams }: Props) => {
   } catch (error) {
     console.error('Error fetching search results:', error);
     products = [];
+  }
+
+  // Fall back to the local mock catalogue while the real search API isn't reachable
+  if (products.length === 0 && sp?.search) {
+    products = getMockProducts({ search: sp.search });
   }
 
   return (

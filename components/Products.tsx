@@ -11,6 +11,7 @@
 import React from "react";
 import ProductItem from "./ProductItem";
 import apiClient from "@/lib/api";
+import { getMockProducts } from "@/lib/mockProducts";
 
 const Products = async ({ params, searchParams }: { params: { slug?: string[] }, searchParams: { [key: string]: string | string[] | undefined } }) => {
   // getting all data from URL slug and preparing everything for sending GET request
@@ -63,6 +64,17 @@ const Products = async ({ params, searchParams }: { params: { slug?: string[] },
   } catch (error) {
     console.error('Error fetching products:', error);
     products = [];
+  }
+
+  // Fall back to a local mock catalogue while the real product API isn't reachable
+  if (products.length === 0) {
+    products = getMockProducts({
+      categorySlug: params?.slug?.[0],
+      maxPrice: Number(searchParams?.price) || 3000,
+      minRating: Number(searchParams?.rating) || 0,
+      inStockMode: stockMode as "equals" | "lt" | "lte" | "gt",
+      sort: typeof searchParams?.sort === "string" ? searchParams.sort : undefined,
+    });
   }
 
   return (

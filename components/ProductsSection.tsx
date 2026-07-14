@@ -12,14 +12,15 @@ import React from "react";
 import ProductItem from "./ProductItem";
 import Heading from "./Heading";
 import apiClient from "@/lib/api";
+import { getMockProducts } from "@/lib/mockProducts";
 
 const ProductsSection = async () => {
-  let products = [];
-  
+  let products: Product[] = [];
+
   try {
     // sending API request for getting all products
     const data = await apiClient.get("/api/products");
-    
+
     if (!data.ok) {
       console.error('Failed to fetch products:', data.statusText);
       products = [];
@@ -31,6 +32,11 @@ const ProductsSection = async () => {
   } catch (error) {
     console.error('Error fetching products:', error);
     products = [];
+  }
+
+  // Fall back to a local mock catalogue while the real product API isn't reachable
+  if (products.length === 0) {
+    products = getMockProducts();
   }
 
   return (
