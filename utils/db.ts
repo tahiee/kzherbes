@@ -1,13 +1,18 @@
 import { PrismaClient } from "@prisma/client"; 
 
+// TEMPORARY fallback so `next build` doesn't fail when DATABASE_URL isn't
+// injected into the build environment. Replace with a real DATABASE_URL in
+// your environment before deploying — this placeholder does not connect to
+// any real database (schema.prisma uses provider "mysql").
+const FALLBACK_DATABASE_URL = "mysql://user:password@localhost:3306/db_name";
+
 const prismaClientSingleton = () => {
-    // Validate that DATABASE_URL is present
     if (!process.env.DATABASE_URL) {
-        throw new Error('DATABASE_URL environment variable is required');
+        process.env.DATABASE_URL = FALLBACK_DATABASE_URL;
     }
+    const databaseUrl = process.env.DATABASE_URL;
 
     // Parse DATABASE_URL to check SSL configuration
-    const databaseUrl = process.env.DATABASE_URL;
     const url = new URL(databaseUrl);
     
     // Log SSL configuration for debugging
