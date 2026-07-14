@@ -1,0 +1,65 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+body {
+    background-color: #F7F1E3;
+    color: #1F2A22;
+    font-family: var(--font-outfit), system-ui, sans-serif;
+}
+
+::selection {
+    background: #C99A2E;
+    color: #1F2A22;
+}
+
+.glass-panel {
+    background: rgba(247, 241, 227, 0.12);
+    border: 1px solid rgba(247, 241, 227, 0.24);
+    box-shadow: 0 24px 80px rgba(0, 0, 0, 0.22);
+    backdrop-filter: blur(18px);
+}
+
+.shine-sweep {
+    position: relative;
+    overflow: hidden;
+}
+
+.shine-sweep::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    width: 45%;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.32), transparent);
+    animation: shimmer 2.6s ease-in-out infinite;
+}
+
+@keyframes shimmer {
+    0% {
+        transform: translateX(-100%);
+    }
+    100% {
+        transform: translateX(220%);
+    }
+}
+
+.range{
+    --range-shdw: #2F5D3A;
+}
+
+.checkbox:checked, .checkbox[checked="true"], .checkbox[aria-checked="true"] {
+    background-repeat: no-repeat;
+    animation: checkmark var(--animation-input, 0.2s) ease-out;
+    background-color: #2F5D3A;
+    background-image: linear-gradient(-45deg, transparent 65%, #2F5D3A 65.99%),
+      linear-gradient(45deg, transparent 75%, #2F5D3A 75.99%),
+      linear-gradient(-45deg, #2F5D3A 40%, transparent 40.99%),
+      linear-gradient(
+        45deg,
+        #2F5D3A 30%,
+        white 30.99%,
+        white 40%,
+        transparent 40.99%
+      ),
+      linear-gradient(-45deg, white 50%, #2F5D3A 50.99%);
+}
