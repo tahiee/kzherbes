@@ -16,6 +16,7 @@ import { useWishlistStore } from "@/app/_zustand/wishlistStore";
 import { deleteWishItem } from "@/app/actions";
 import StockAvailabillity from "@/components/StockAvailabillity";
 import { sanitize } from "@/lib/sanitize";
+import { formatPrice } from "@/lib/utils";
 
 const WishItem = ({
   id,
@@ -65,7 +66,7 @@ const WishItem = ({
         >
           {sanitize(title)}
         </Link>
-        <p className="text-brass font-black">${price}</p>
+        <p className="text-brass font-black">{formatPrice(price)}</p>
       </td>
       <td>
         <StockAvailabillity stock={stockAvailabillity} inStock={stockAvailabillity} />

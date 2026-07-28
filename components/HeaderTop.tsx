@@ -24,7 +24,7 @@ const HeaderTop = () => {
           </li>
           <li className="flex items-center gap-x-2 font-semibold">
             <FaRegEnvelope className="text-white text-xl" />
-            <span>orders@kzherbs.com</span>
+            <a href="mailto:kzherbs193@gmail.com">kzherbs193@gmail.com</a>
           </li>
         </ul>
         <p className="text-center uppercase tracking-[0.2em] text-brass max-md:tracking-[0.12em]">

@@ -13,6 +13,7 @@ import React from "react";
 import Link from "next/link";
 
 import { sanitize } from "@/lib/sanitize";
+import { formatPrice } from "@/lib/utils";
 
 const ProductItem = ({
   product,
@@ -60,7 +61,7 @@ const ProductItem = ({
             : "text-lg text-brass font-black"
         }
       >
-        ${product.price}
+        {formatPrice(product.price)}
       </p>
 
       <Link

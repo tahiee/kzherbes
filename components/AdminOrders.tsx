@@ -13,6 +13,7 @@
 import React, { useEffect, useState } from "react";
 import Link from "next/link";
 import apiClient from "@/lib/api";
+import { formatPrice } from "@/lib/utils";
 
 const AdminOrders = () => {
   const [orders, setOrders] = useState<Order[]>([]);
@@ -81,7 +82,7 @@ const AdminOrders = () => {
                   </td>
 
                   <td>
-                    <p>${order?.total}</p>
+                    <p>{formatPrice(order?.total)}</p>
                   </td>
 
                   <td>{ new Date(Date.parse(order?.dateTime)).toDateString() }</td>

@@ -1,7 +1,9 @@
 "use client";
 import { DashboardSidebar } from "@/components";
 import apiClient from "@/lib/api";
-import { isValidEmailAddressFormat, isValidNameOrLastname } from "@/lib/utils";
+import { isValidEmailAddressFormat, isValidNameOrLastname, formatPrice } from "@/lib/utils";
+
+const SHIPPING_FEE = 200;
 import Image from "next/image";
 import Link from "next/link";
 import { useParams, useRouter } from "next/navigation";
@@ -359,17 +361,17 @@ const AdminSingleOrder = () => {
                   {product?.product?.title}
                 </Link>
                 <p>
-                  ${product?.product?.price} * {product?.quantity} items
+                  {formatPrice(product?.product?.price)} * {product?.quantity} items
                 </p>
               </div>
             </div>
           ))}
           <div className="flex flex-col gap-y-2 mt-10">
-            <p className="text-2xl">Subtotal: ${order?.total}</p>
-            <p className="text-2xl">Tax 20%: ${order?.total / 5}</p>
-            <p className="text-2xl">Shipping: $5</p>
+            <p className="text-2xl">Subtotal: {formatPrice(order?.total)}</p>
+            <p className="text-2xl">Tax 20%: {formatPrice(order?.total / 5)}</p>
+            <p className="text-2xl">Shipping: {formatPrice(SHIPPING_FEE)}</p>
             <p className="text-3xl font-semibold">
-              Total: ${order?.total + order?.total / 5 + 5}
+              Total: {formatPrice(order?.total + order?.total / 5 + SHIPPING_FEE)}
             </p>
           </div>
           <div className="flex gap-x-2 max-sm:flex-col mt-5">
