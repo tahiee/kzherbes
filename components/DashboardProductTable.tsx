@@ -16,12 +16,14 @@ import React, { useEffect, useState } from "react";
 import CustomButton from "./CustomButton";
 import apiClient from "@/lib/api";
 import { sanitize } from "@/lib/sanitize";
+import { formatPrice } from "@/lib/utils";
 
 const DashboardProductTable = () => {
   const [products, setProducts] = useState<Product[]>([]);
 
   useEffect(() => {
-    apiClient.get("/api/products?mode=admin", {cache: "no-store"})
+    apiClient
+      .get("/api/products?mode=admin", { cache: "no-store" })
       .then((res) => {
         return res.json();
       })
@@ -46,7 +48,7 @@ const DashboardProductTable = () => {
         </Link>
       </div>
 
-      <div className="xl:ml-5 w-full max-xl:mt-5 overflow-auto w-full h-[80vh]">
+      <div className="xl:ml-5 w-full max-xl:mt-5 overflow-auto h-[80vh]">
         <table className="table table-md table-pin-cols">
           {/* head */}
           <thead>
@@ -80,14 +82,20 @@ const DashboardProductTable = () => {
                           <Image
                             width={48}
                             height={48}
-                            src={product?.mainImage ? `/${product?.mainImage}` : "/product_placeholder.jpg"}
+                            src={
+                              product?.mainImage
+                                ? `/${product?.mainImage}`
+                                : "/product_placeholder.jpg"
+                            }
                             alt={sanitize(product?.title) || "Product image"}
                             className="w-auto h-auto"
                           />
                         </div>
                       </div>
                       <div>
-                        <div className="font-bold">{sanitize(product?.title)}</div>
+                        <div className="font-bold">
+                          {sanitize(product?.title)}
+                        </div>
                         <div className="text-sm opacity-50">
                           {sanitize(product?.manufacturer)}
                         </div>
@@ -96,14 +104,17 @@ const DashboardProductTable = () => {
                   </td>
 
                   <td>
-                    { product?.inStock ? (<span className="badge badge-success text-white badge-sm">
-                      In stock
-                    </span>) : (<span className="badge badge-error text-white badge-sm">
-                      Out of stock
-                    </span>) }
-                    
+                    {product?.inStock ? (
+                      <span className="badge badge-success text-white badge-sm">
+                        In stock
+                      </span>
+                    ) : (
+                      <span className="badge badge-error text-white badge-sm">
+                        Out of stock
+                      </span>
+                    )}
                   </td>
-                  <td>${product?.price}</td>
+                  <td>{formatPrice(product?.price)}</td>
                   <th>
                     <Link
                       href={`/admin/products/${product.id}`}

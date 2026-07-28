@@ -97,6 +97,11 @@ export const navigation = {
   ],
 };
 
+export const formatPrice = (amount: number | undefined | null): string => {
+  const value = Number(amount) || 0;
+  return `Rs. ${Math.round(value).toLocaleString("en-US")}`;
+};
+
 export const isValidNameOrLastname = (input: string) => {
   // Simple name or lastname regex format check
   const regex = /^[a-zA-Z\s]+$/;

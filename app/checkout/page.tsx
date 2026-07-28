@@ -7,6 +7,9 @@ import { useSession } from "next-auth/react";
 import toast from "react-hot-toast";
 import { useRouter } from "next/navigation";
 import apiClient from "@/lib/api";
+import { formatPrice } from "@/lib/utils";
+
+const SHIPPING_FEE = 200;
 
 const CheckoutPage = () => {
   const { data: session } = useSession();
@@ -377,7 +380,7 @@ const CheckoutPage = () => {
                     <p className="text-gray-500">x{product?.amount}</p>
                   </div>
                   <p className="flex-none text-base font-medium">
-                    ${product?.price}
+                    {formatPrice(product?.price)}
                   </p>
                 </li>
               ))}
@@ -386,20 +389,20 @@ const CheckoutPage = () => {
             <dl className="hidden space-y-6 border-t border-gray-200 pt-6 text-sm font-medium text-gray-900 lg:block">
               <div className="flex items-center justify-between">
                 <dt className="text-gray-600">Subtotal</dt>
-                <dd>${total}</dd>
+                <dd>{formatPrice(total)}</dd>
               </div>
               <div className="flex items-center justify-between">
                 <dt className="text-gray-600">Shipping</dt>
-                <dd>$5</dd>
+                <dd>{formatPrice(SHIPPING_FEE)}</dd>
               </div>
               <div className="flex items-center justify-between">
                 <dt className="text-gray-600">Taxes</dt>
-                <dd>${total / 5}</dd>
+                <dd>{formatPrice(total / 5)}</dd>
               </div>
               <div className="flex items-center justify-between border-t border-gray-200 pt-6">
                 <dt className="text-base">Total</dt>
                 <dd className="text-base">
-                  ${total === 0 ? 0 : Math.round(total + total / 5 + 5)}
+                  {formatPrice(total === 0 ? 0 : total + total / 5 + SHIPPING_FEE)}
                 </dd>
               </div>
             </dl>

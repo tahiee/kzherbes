@@ -10,6 +10,7 @@
 
 import { navigation } from "@/lib/utils";
 import React from "react";
+import { FaHeadphones } from "react-icons/fa6";
 
 const Footer = () => {
   return (
@@ -29,6 +30,13 @@ const Footer = () => {
                 Natural herbs, spices, oils, and traditional pantry remedies
                 for everyday wellness.
               </p>
+              <a
+                href="tel:+923082716679"
+                className="mt-5 flex items-center gap-x-2 text-sm font-semibold text-herb-50/80 hover:text-brass"
+              >
+                <FaHeadphones className="text-brass" />
+                +92 308 2716679
+              </a>
             </div>
             <div className="mt-16 grid grid-cols-2 gap-8 xl:col-span-2 xl:mt-0">
               <div className="md:grid md:grid-cols-2 md:gap-8">
@@ -105,6 +113,17 @@ const Footer = () => {
               </div>
             </div>
           </div>
+        </div>
+        <div className="border-t border-herb-50/10 py-6 text-center text-xs text-herb-50/50">
+          Developed by{" "}
+          <a
+            href="https://tahirkhan.vercel.app"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="text-brass hover:underline"
+          >
+            tahirkhan.vercel.app
+          </a>
         </div>
       </div>
     </footer>
