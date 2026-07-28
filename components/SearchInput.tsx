@@ -27,15 +27,21 @@ const SearchInput = () => {
   };
 
   return (
-    <form className="flex w-full max-w-2xl justify-center max-sm:max-w-full" onSubmit={searchProducts}>
+    <form
+      className="flex w-full max-w-2xl items-stretch mx-auto max-sm:max-w-full"
+      onSubmit={searchProducts}
+    >
       <input
         type="text"
         value={searchInput}
         onChange={(e) => setSearchInput(e.target.value)}
         placeholder="Search herbs, spices, oils..."
-        className="input input-bordered h-11 w-[70%] rounded-l-full rounded-r-none border-herb-100 bg-herb-50 text-sm outline-none focus:border-herb-700 focus:outline-none max-sm:h-10 max-sm:w-full max-sm:text-xs"
+        className="input input-bordered h-11 min-w-0 flex-1 rounded-l-full rounded-r-none border-herb-100 bg-herb-50 text-sm leading-[2.75rem] outline-none focus:border-herb-700 focus:outline-none max-sm:h-10 max-sm:text-xs"
       />
-      <button type="submit" className="btn h-11 rounded-l-none rounded-r-full border-herb-700 bg-herb-700 px-8 text-sm text-white hover:border-herb-800 hover:bg-herb-800 max-sm:h-10 max-sm:px-5 max-sm:text-xs">
+      <button
+        type="submit"
+        className="btn h-11 shrink-0 rounded-l-none rounded-r-full border border-l-0 border-herb-700 bg-herb-700 px-6 text-sm text-white hover:border-herb-800 hover:bg-herb-800 max-sm:h-10 max-sm:px-4 max-sm:text-xs"
+      >
         Search
       </button>
     </form>

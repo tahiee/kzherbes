@@ -53,5 +53,29 @@ const config: Config = {
     },
   },  
   plugins: [require("@tailwindcss/typography"), require("@tailwindcss/forms"), require("daisyui")],
+  daisyui: {
+    themes: [
+      {
+        herbtheme: {
+          "primary": "#2F5D3A",
+          "primary-content": "#F7F1E3",
+          "secondary": "#C99A2E",
+          "secondary-content": "#1F2A22",
+          "accent": "#9B5E36",
+          "accent-content": "#F7F1E3",
+          "neutral": "#1F2A22",
+          "neutral-content": "#F7F1E3",
+          "base-100": "#FFFFFF",
+          "base-200": "#F7F1E3",
+          "base-300": "#EFE4C8",
+          "base-content": "#1F2A22",
+          "info": "#5F7D3A",
+          "success": "#2F5D3A",
+          "warning": "#C99A2E",
+          "error": "#B3261E",
+        },
+      },
+    ],
+  },
 };
 export default config;
