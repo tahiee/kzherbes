@@ -31,6 +31,7 @@ const Header = () => {
   const pathname = usePathname();
   const { wishlist, setWishlist, wishQuantity } = useWishlistStore();
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [isScrolled, setIsScrolled] = useState(false);
 
   const handleLogout = () => {
     setTimeout(() => signOut(), 1000);
@@ -40,6 +41,13 @@ const Header = () => {
   useEffect(() => {
     setMobileMenuOpen(false);
   }, [pathname]);
+
+  useEffect(() => {
+    const onScroll = () => setIsScrolled(window.scrollY > 12);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
 
   // getting all wishlist items by user id
   const getWishlistByUserId = async (id: string) => {
@@ -92,10 +100,20 @@ const Header = () => {
 
   return (
     <header className="sticky top-0 z-40 border-b border-herb-100 bg-white/95 shadow-sm backdrop-blur">
-      <HeaderTop />
+      <div
+        className={`overflow-hidden transition-[max-height,opacity] duration-300 ease-in-out ${
+          isScrolled ? "max-h-0 opacity-0" : "max-h-32 opacity-100"
+        }`}
+      >
+        <HeaderTop />
+      </div>
       {pathname.startsWith("/admin") === false && (
         <>
-          <div className="mx-auto flex h-24 max-w-screen-2xl items-center justify-between gap-6 px-16 max-[1320px]:px-12 max-lg:h-auto max-lg:px-6 max-lg:py-3 max-sm:px-4">
+          <div
+            className={`mx-auto flex max-w-screen-2xl items-center justify-between gap-6 px-16 transition-all duration-300 ease-in-out max-[1320px]:px-12 max-lg:px-6 max-sm:px-4 ${
+              isScrolled ? "h-16 max-lg:h-14" : "h-24 max-lg:h-auto max-lg:py-3"
+            }`}
+          >
             <Link
               href="/"
               className="group relative right-5 block max-[1023px]:right-0"
@@ -106,7 +124,11 @@ const Header = () => {
                 height={120}
                 alt="KZ Herbs & Pansar Store logo"
                 priority
-                className="h-20 w-52 rounded-2xl object-contain transition duration-300 group-hover:scale-105 max-lg:h-14 max-lg:w-36 max-sm:h-12 max-sm:w-32"
+                className={`rounded-2xl object-contain transition-all duration-300 ease-in-out group-hover:scale-105 ${
+                  isScrolled
+                    ? "h-10 w-24 max-sm:h-9 max-sm:w-20"
+                    : "h-20 w-52 max-lg:h-14 max-lg:w-36 max-sm:h-12 max-sm:w-32"
+                }`}
               />
             </Link>
             <div className="hidden flex-1 justify-center lg:flex">
