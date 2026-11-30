@@ -43,7 +43,7 @@ export default async function RootLayout({
 }>) {
   const session = await getServerSession(authOptions);
   return (
-    <html lang="en" data-theme="light">
+    <html lang="en" data-theme="herbtheme">
       <body className={`${outfit.variable} ${outfit.className}`}>
         <SessionProvider session={session}>
           <SessionTimeoutWrapper />
